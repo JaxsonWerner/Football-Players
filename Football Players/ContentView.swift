@@ -8,17 +8,30 @@
 import SwiftUI
 
 struct ContentView: View {
+
+    @State private var players: [Player] = []
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+
+        NavigationView {
+
+            List(players) { player in
+                NavigationLink(destination: PlayerDetailView(player: player)) {
+
+                    Text(player.name)
+
+                }
+            }
+            .navigationTitle("NFL Players")
+
         }
-        .padding()
+        .onAppear {
+            PlayerService().fetchPlayers { players in
+                self.players = players
+            }
+        }
     }
 }
-
 #Preview {
     ContentView()
 }
